@@ -10,50 +10,36 @@
 */
 class Solution {
 public:
-   
    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-       ListNode*curr1=l1;
-       ListNode*curr2=l2;
-       ListNode*head=new ListNode(0);
-       ListNode*tail=head;
-       int sum=0;
-   
-       int carry=0;
-       while(curr1 && curr2)
-       {
-            sum=curr1->val+curr2->val+carry;
-           carry=sum/10;
-           tail->next=new ListNode(sum%10);
-           curr1=curr1->next;
-           curr2=curr2->next;
-           tail=tail->next;
-       }
-       while(curr1)
-       {
-           sum=curr1->val+carry;
-           carry=sum/10;
-           tail->next=new ListNode(sum%10);
-           curr1=curr1->next;
-           tail=tail->next;
-
-       }
-       while(curr2)
-       {
-           sum=curr2->val+carry;
-           carry=sum/10;
-           tail->next=new ListNode(sum%10);
-           curr2=curr2->next;
-           tail=tail->next;
-
-       }
-       if(carry)
-       {
-           tail->next=new ListNode(carry);
-       }
-       ListNode*result= head->next;
-       delete head;
-       return result;
-
+      
+       ListNode dummy(0);
+       ListNode* tail = &dummy;
+       int carry = 0;
        
+       // Loop runs if there are digits left in l1 OR l2, OR if there's a leftover carry
+       while (l1 != nullptr || l2 != nullptr || carry != 0) {
+           int sum = carry;
+           
+           if (l1 != nullptr) {
+               sum += l1->val;
+               l1 = l1->next;
+           }
+           
+           if (l2 != nullptr) {
+               sum += l2->val;
+               l2 = l2->next;
+           }
+           
+           // Calculate the new carry and the digit to store
+           carry = sum / 10;
+           int digit = sum % 10;
+           
+           // Create the new node and attach it to our list
+           tail->next = new ListNode(digit);
+           tail = tail->next; // Move the tail pointer forward
+       }
+       
+       // The real result starts right after the dummy node
+       return dummy.next;
    }
 };
